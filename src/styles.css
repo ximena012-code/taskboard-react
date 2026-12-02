@@ -1,0 +1,38 @@
+:root {
+  --bg: #0b1220;
+  --panel: #121a2b;
+  --line: rgba(255,255,255,.08);
+  --text: #eef3ff;
+  --muted: #9aa8c7;
+  --accent: #3dd6c6;
+  --warn: #f0b429;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(900px 500px at 10% -10%, #1a2744, var(--bg)); color: var(--text); }
+.app { max-width: 1100px; margin: 0 auto; padding: 28px 16px 48px; }
+.top { display: grid; gap: 18px; margin-bottom: 18px; }
+.eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .12em; font-size: 11px; font-weight: 700; margin: 0; }
+h1 { margin: 4px 0 8px; font-size: clamp(1.8rem, 3vw, 2.4rem); }
+.lead { color: var(--muted); margin: 0; }
+.add, .toolbar { display: flex; gap: 8px; flex-wrap: wrap; }
+.add input, .toolbar input, .add select, .add button, .moves button, .x {
+  border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 10px; padding: 10px 12px;
+}
+.add input { min-width: 220px; flex: 1; }
+.add button { background: var(--accent); color: #062421; font-weight: 700; border: 0; cursor: pointer; }
+.toolbar { justify-content: space-between; align-items: center; margin: 12px 0 18px; color: var(--muted); }
+.toolbar input { min-width: 240px; }
+.board { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.col { background: color-mix(in srgb, var(--panel) 88%, black); border: 1px solid var(--line); border-radius: 16px; padding: 12px; min-height: 420px; }
+.col h2 { margin: 0 0 12px; font-size: 0.95rem; display: flex; justify-content: space-between; }
+.col em { color: var(--muted); font-style: normal; }
+.stack { display: grid; gap: 10px; }
+.card { background: #18233a; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.card-top { display: flex; justify-content: space-between; align-items: center; }
+.tag { font-size: 11px; font-weight: 700; color: #062421; background: var(--warn); border-radius: 999px; padding: 2px 8px; }
+.card h3 { margin: 10px 0; font-size: 0.98rem; line-height: 1.35; }
+.moves { display: flex; gap: 6px; flex-wrap: wrap; }
+.moves button { font-size: 12px; cursor: pointer; }
+.x { padding: 0 8px; cursor: pointer; }
+@media (max-width: 860px) { .board { grid-template-columns: 1fr; } }
